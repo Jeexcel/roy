@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@theme {
+    --color-brand-ink: #171713;
+    --color-brand-cream: #fbf8ea;
+    --color-brand-coral: #ff5e3a;
+    --color-brand-lime: #c8ff52;
+    --color-brand-blue: #315cff;
+    --font-sans: "Inter", "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+:root {
+    --bv-ink: #171713;
+    --bv-cream: #fbf8ea;
+    --bv-coral: #ff5e3a;
+    --bv-lime: #c8ff52;
+    --bv-blue: #315cff;
+    --bv-muted: #67675f;
+    --bv-line: rgba(23, 23, 19, 0.14);
+    --bv-admin-bg: #f4f5f7;
+    --bv-admin-card: #ffffff;
+    --bv-admin-text: #17181c;
+    --bv-admin-muted: #6b7280;
+    --bv-admin-primary: #315cff;
+    --bv-admin-border: #e5e7eb;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bv-cream);
+    color: var(--bv-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+::selection {
+    background: var(--bv-lime);
+    color: var(--bv-ink);
+}
+
+:focus-visible {
+    outline: 3px solid rgba(49, 92, 255, 0.45);
+    outline-offset: 3px;
+}
+
+.bv-container {
+    width: min(1440px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.bv-section {
+    padding-block: clamp(4.5rem, 9vw, 9rem);
+}
+
+.bv-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.bv-eyebrow::before {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--bv-coral);
+    content: "";
+}
+
+.bv-display {
+    margin: 0;
+    font-size: clamp(3.25rem, 8vw, 7.75rem);
+    font-weight: 780;
+    letter-spacing: -0.065em;
+    line-height: 0.88;
+}
+
+.bv-heading {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 5rem);
+    font-weight: 760;
+    letter-spacing: -0.052em;
+    line-height: 0.96;
+}
+
+.bv-copy {
+    color: var(--bv-muted);
+    font-size: clamp(1rem, 1.35vw, 1.18rem);
+    line-height: 1.65;
+}
+
+.bv-image-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.35rem;
+    background: #deddd4;
+}
+
+.bv-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.bv-image-frame:hover img {
+    transform: scale(1.035);
+}
+
+.bv-button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border: 1px solid var(--bv-ink);
+    border-radius: 999px;
+    padding-inline: 1.35rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.bv-button:hover {
+    transform: translateY(-2px);
+}
+
+.bv-button-primary {
+    background: var(--bv-ink);
+    color: white;
+}
+
+.bv-button-primary:hover {
+    background: var(--bv-coral);
+    border-color: var(--bv-coral);
+}
+
+.bv-button-secondary {
+    background: transparent;
+    color: var(--bv-ink);
+}
+
+.bv-button-secondary:hover {
+    background: var(--bv-ink);
+    color: white;
+}
+
+.admin-card {
+    border: 1px solid var(--bv-admin-border);
+    border-radius: 0.75rem;
+    background: var(--bv-admin-card);
+    box-shadow: 0 1px 2px rgba(23, 24, 28, 0.04);
+}
+
+.admin-field {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--bv-admin-border);
+    border-radius: 0.55rem;
+    background: white;
+    padding: 0.65rem 0.75rem;
+    color: var(--bv-admin-text);
+}
+
+.admin-field:focus {
+    border-color: var(--bv-admin-primary);
+    box-shadow: 0 0 0 3px rgba(49, 92, 255, 0.12);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    border-bottom: 1px solid var(--bv-admin-border);
+    padding: 0.85rem 1rem;
+    text-align: left;
+}
+
+.admin-table th {
+    color: var(--bv-admin-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .bv-container {
+        width: min(100% - 32px, 1440px);
+    }
+
+    .bv-section {
+        padding-block: 4.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

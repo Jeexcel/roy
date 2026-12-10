@@ -1,0 +1,42 @@
+# Decisions
+
+- PHP is approved at `^8.5` for this upgrade.
+- Laravel 13 is the framework target.
+- The existing database will not be migrated or modified without separate explicit approval.
+- Automated tests will use SQLite `:memory:`.
+- React is the approved preferred technology for the redesign.
+- Vue is not required or preferred.
+- Alpine.js may remain in Blade-only legacy screens during migration, but new React/Inertia surfaces should not depend on it.
+- Tailwind CSS 4 will be used through `@tailwindcss/vite`; Tailwind CSS 3 directives and the Mix build path will not be used.
+- Packages will not be removed solely for initial upgrade conflict; Composer resolution and package documentation determine compatibility or consequences.
+- The PHP CLI EXIF extension is required by Spatie Media Library and was enabled.
+- Laravel Excel 4 and Spatie Permission 8 were selected from their Laravel 13/PHP 8.5-compatible release lines.
+- Tailwind CSS 4 is processed through the Vite plugin rather than legacy PostCSS configuration.
+- Laravel 13.46.0 + Inertia 3.8.0 + React 19.3.1 + TypeScript 7.0.2 is the approved Phase 2A integration stack.
+- React and Vite use `@vitejs/plugin-react` 5.1.4, compatible with the existing Vite 6.2.6 toolchain.
+- GSAP 3.15.1 and Framer Motion 15.0.2 are installed for later redesign implementation.
+- Existing Blade routes remain Blade routes. The Inertia root view is only used by Inertia-rendered routes.
+- Shared Inertia props are limited to the authenticated user, site preferences, and success/error flash messages.
+- SSR is enabled by configuration only when `INERTIA_SSR_ENABLED=true`; public-route SSR adoption will occur during redesign migration.
+- Phase 2B uses a reusable cream/ink/coral/lime/blue public palette derived from the BrandVM visual direction, not copied BrandVM assets.
+- Public typography uses a system sans-serif stack without adding an external font dependency.
+- GSAP owns scroll-triggered section and image reveals; Framer Motion owns focused header/menu/modal component transitions.
+- All GSAP animations run inside React contexts and revert on unmount. Reduced-motion users receive no reveal movement.
+- Public and admin foundations remain framework-only shells; individual pages and management workflows are still not implemented.
+- Phase 2C migrated the real `/` and `/dashboard` routes to Inertia React.
+- Remaining public and administrative Blade routes are retained for later migrations.
+- Legacy Bootstrap, Figtree, and Blade dependencies remain installed only for unmigrated Blade pages.
+- The React public homepage uses database-backed gallery, article, team, and preference data; it adds no invented metrics or claims.
+- Contact submission remains a Laravel POST route with server-side validation and existing mail/notification behavior.
+- Phase 3A migrates every remaining public-facing route without changing URL names or public route paths.
+- Editable Company and Services page content is rendered through React with the existing database content and server-provided HTML.
+- `/landing` remains the existing Contact URL and now renders React.
+- Privacy and Terms content is preserved as static React text from the existing Blade copy.
+- Gallery is not given a duplicate route; it remains integrated with the homepage `/#gallery` anchor.
+- Remaining admin, authentication, profile, and article management routes stay Blade until later phases.
+- The target architecture is Laravel 13 + Inertia.js + React + TypeScript + Tailwind CSS 4 + Vite.
+- GSAP is recommended for scroll, entrance, marquee, and image-transition choreography.
+- Framer Motion is optional for component-level interactions and may be introduced only where its API clearly reduces implementation cost.
+- Public and admin interfaces will be separate React page/module groups, but both will run through the same Laravel application.
+- Inertia SSR is recommended for public content pages and their SEO-critical metadata; it is optional for authenticated admin pages.
+- Blade will remain temporarily for unmigrated routes, and the application will not perform a template-wide replacement in one step.

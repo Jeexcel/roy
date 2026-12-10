@@ -1,0 +1,1 @@
+import{jsx as a}from"react/jsx-runtime";function n({aspect:e="aspect-[4/3]",className:r="",alt:i="",...m}){return a("div",{className:`bv-image-frame ${e} ${r}`,"data-gsap-image":!0,children:a("img",{alt:i,...m})})}export{n as I};

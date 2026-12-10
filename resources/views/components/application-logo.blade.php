@@ -1,0 +1,1 @@
+<img src="{{ asset($preferences->site_logo ?? 'assets/images/logo60.png') }}" alt="Logo" />
